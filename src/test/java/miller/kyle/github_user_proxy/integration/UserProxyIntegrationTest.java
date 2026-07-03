@@ -40,7 +40,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 class UserProxyIntegrationTest {
 
     @Container
-    @ServiceConnection
+    @ServiceConnection(name = "redis")
     static GenericContainer<?> redis = new GenericContainer<>("redis:7-alpine")
             .withExposedPorts(6379);
 
