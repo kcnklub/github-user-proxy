@@ -1,0 +1,10 @@
+build/
+.gradle/
+.git/
+.github/
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+bin/
