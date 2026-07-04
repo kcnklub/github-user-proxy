@@ -27,19 +27,19 @@ class ArchitectureTest {
             .adapter("github", "miller.kyle.github_user_proxy.adapter.github..");
 
     @ArchTest
-    static final ArchRule classesNamedControllerShouldResideInControllerPackage = classes()
+    static final ArchRule classesNamedControllerShouldResideInAdapterRestPackage = classes()
             .that().haveSimpleNameEndingWith("Controller")
-            .should().resideInAPackage("..controller..");
+            .should().resideInAPackage("..adapter.rest..");
 
     @ArchTest
-    static final ArchRule classesNamedServiceShouldResideInServicePackage = classes()
+    static final ArchRule classesNamedServiceShouldResideInApplicationPackage = classes()
             .that().haveSimpleNameEndingWith("Service")
-            .should().resideInAPackage("..service..");
+            .should().resideInAPackage("..application..");
 
     @ArchTest
-    static final ArchRule classesNamedExceptionShouldResideInExceptionPackage = classes()
+    static final ArchRule classesNamedExceptionShouldResideInDomainPackage = classes()
             .that().haveSimpleNameEndingWith("Exception")
-            .should().resideInAPackage("..exception..");
+            .should().resideInAPackage("..domain..");
 
     @ArchTest
     static final ArchRule noPackageCycles = slices()

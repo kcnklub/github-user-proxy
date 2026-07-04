@@ -1,4 +1,4 @@
-package miller.kyle.github_user_proxy.dto;
+package miller.kyle.github_user_proxy.adapter.github;
 
 /**
  * DTO representing a single repository from GitHub's /users/{username}/repos API response

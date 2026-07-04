@@ -1,7 +1,7 @@
-package miller.kyle.github_user_proxy.controller;
+package miller.kyle.github_user_proxy.adapter.rest;
 
-import miller.kyle.github_user_proxy.dto.UserProxyResponse;
-import miller.kyle.github_user_proxy.service.UserProxyService;
+import miller.kyle.github_user_proxy.application.UserProxyService;
+import miller.kyle.github_user_proxy.domain.model.UserProxyResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;

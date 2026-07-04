@@ -1,9 +1,9 @@
-package miller.kyle.github_user_proxy.controller;
+package miller.kyle.github_user_proxy.adapter.rest;
 
-import miller.kyle.github_user_proxy.dto.RepoInfo;
-import miller.kyle.github_user_proxy.dto.UserProxyResponse;
-import miller.kyle.github_user_proxy.exception.UserNotFoundException;
-import miller.kyle.github_user_proxy.service.UserProxyService;
+import miller.kyle.github_user_proxy.application.UserProxyService;
+import miller.kyle.github_user_proxy.domain.model.RepoInfo;
+import miller.kyle.github_user_proxy.domain.model.UserProxyResponse;
+import miller.kyle.github_user_proxy.domain.model.exception.UserNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

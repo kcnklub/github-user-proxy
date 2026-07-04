@@ -1,4 +1,4 @@
-package miller.kyle.github_user_proxy.config;
+package miller.kyle.github_user_proxy.application;
 
 import org.springframework.cache.annotation.CachingConfigurer;
 import org.springframework.cache.annotation.EnableCaching;

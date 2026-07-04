@@ -1,4 +1,4 @@
-package miller.kyle.github_user_proxy.dto;
+package miller.kyle.github_user_proxy.domain.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

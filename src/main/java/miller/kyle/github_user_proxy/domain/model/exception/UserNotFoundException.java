@@ -1,4 +1,4 @@
-package miller.kyle.github_user_proxy.exception;
+package miller.kyle.github_user_proxy.domain.model.exception;
 
 /**
  * Exception thrown when a GitHub user is not found

@@ -1,6 +1,7 @@
-package miller.kyle.github_user_proxy.exception;
+package miller.kyle.github_user_proxy.adapter.rest;
 
-import miller.kyle.github_user_proxy.dto.ErrorResponse;
+import miller.kyle.github_user_proxy.domain.model.exception.GitHubApiException;
+import miller.kyle.github_user_proxy.domain.model.exception.UserNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;

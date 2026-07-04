@@ -1,7 +1,7 @@
 package miller.kyle.github_user_proxy.integration;
 
-import miller.kyle.github_user_proxy.dto.GitHubRepoResponse;
-import miller.kyle.github_user_proxy.dto.GitHubUserResponse;
+import miller.kyle.github_user_proxy.adapter.github.GitHubRepoResponse;
+import miller.kyle.github_user_proxy.adapter.github.GitHubUserResponse;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

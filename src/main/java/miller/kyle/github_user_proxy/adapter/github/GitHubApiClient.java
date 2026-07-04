@@ -1,9 +1,11 @@
-package miller.kyle.github_user_proxy.client;
+package miller.kyle.github_user_proxy.adapter.github;
 
-import miller.kyle.github_user_proxy.dto.GitHubRepoResponse;
-import miller.kyle.github_user_proxy.dto.GitHubUserResponse;
-import miller.kyle.github_user_proxy.exception.GitHubApiException;
-import miller.kyle.github_user_proxy.exception.UserNotFoundException;
+import miller.kyle.github_user_proxy.application.GitHubClientPort;
+import miller.kyle.github_user_proxy.domain.model.RepoInfo;
+import miller.kyle.github_user_proxy.domain.model.UserProxyResponse;
+import miller.kyle.github_user_proxy.domain.model.exception.GitHubApiException;
+import miller.kyle.github_user_proxy.domain.model.exception.UserNotFoundException;
+import miller.kyle.github_user_proxy.domain.service.DateFormatter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,23 +18,34 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
- * Client for interacting with GitHub's REST API
+ * Adapter for interacting with GitHub's REST API, translating its responses into our domain model
  */
 @Component
-public class GitHubApiClient {
+public class GitHubApiClient implements GitHubClientPort {
 
     private static final Logger logger = LoggerFactory.getLogger(GitHubApiClient.class);
 
     private final RestTemplate restTemplate;
     private final String githubApiBaseUrl;
+    private final DateFormatter dateFormatter;
 
     public GitHubApiClient(
             RestTemplate restTemplate,
-            @Value("${github.api.base-url}") String githubApiBaseUrl) {
+            @Value("${github.api.base-url}") String githubApiBaseUrl,
+            DateFormatter dateFormatter) {
         this.restTemplate = restTemplate;
         this.githubApiBaseUrl = githubApiBaseUrl;
+        this.dateFormatter = dateFormatter;
+    }
+
+    @Override
+    public UserProxyResponse getUserData(String username) {
+        GitHubUserResponse githubUser = fetchUser(username);
+        List<GitHubRepoResponse> githubRepos = fetchUserRepos(username);
+        return toUserProxyResponse(githubUser, githubRepos);
     }
 
     /**
@@ -43,7 +56,7 @@ public class GitHubApiClient {
      * @throws UserNotFoundException if user doesn't exist
      * @throws GitHubApiException    if GitHub API returns an error
      */
-    public GitHubUserResponse getUser(String username) {
+    private GitHubUserResponse fetchUser(String username) {
         String url = githubApiBaseUrl + "/users/" + username;
         logger.debug("Fetching user data from GitHub: {}", url);
 
@@ -78,7 +91,7 @@ public class GitHubApiClient {
      * @return List of repositories
      * @throws GitHubApiException if GitHub API returns an error
      */
-    public List<GitHubRepoResponse> getUserRepos(String username) {
+    private List<GitHubRepoResponse> fetchUserRepos(String username) {
         String url = githubApiBaseUrl + "/users/" + username + "/repos";
         logger.debug("Fetching repositories from GitHub: {}", url);
 
@@ -106,5 +119,23 @@ public class GitHubApiClient {
             logger.error("Error fetching repositories for {}: {}", username, e.getMessage());
             throw new GitHubApiException("Failed to fetch repositories from GitHub", e);
         }
+    }
+
+    private UserProxyResponse toUserProxyResponse(GitHubUserResponse githubUser, List<GitHubRepoResponse> githubRepos) {
+        UserProxyResponse response = new UserProxyResponse();
+        response.setUserName(githubUser.getLogin());
+        response.setDisplayName(githubUser.getName());
+        response.setAvatar(githubUser.getAvatarUrl());
+        response.setGeoLocation(githubUser.getLocation());
+        response.setEmail(githubUser.getEmail());
+        response.setUrl(githubUser.getUrl());
+        response.setCreatedAt(dateFormatter.toRfc1123(githubUser.getCreatedAt()));
+
+        List<RepoInfo> repos = githubRepos.stream()
+                .map(repo -> new RepoInfo(repo.getName(), repo.getUrl()))
+                .collect(Collectors.toList());
+        response.setRepos(repos);
+
+        return response;
     }
 }

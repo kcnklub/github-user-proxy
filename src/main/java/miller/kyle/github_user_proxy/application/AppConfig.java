@@ -1,4 +1,4 @@
-package miller.kyle.github_user_proxy.config;
+package miller.kyle.github_user_proxy.application;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

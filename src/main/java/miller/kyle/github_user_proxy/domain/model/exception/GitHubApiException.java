@@ -1,4 +1,4 @@
-package miller.kyle.github_user_proxy.exception;
+package miller.kyle.github_user_proxy.domain.model.exception;
 
 /**
  * Exception thrown when GitHub API returns an error
